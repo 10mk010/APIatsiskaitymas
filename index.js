@@ -1,9 +1,13 @@
 'use strict';
 
+import express from "express";
+const app = express();
+
+
 const input = document.getElementById("input");
 const search = document.getElementById("search");
 const output = document.getElementById("outputField");
-const api_key = "39c2bb2b";
+const api_key = "YOUR_OMDB_API";
 
 search.addEventListener("click", async (e) => {
     e.preventDefault();
@@ -24,7 +28,7 @@ search.addEventListener("click", async (e) => {
     if(data["Poster"] == "N/A"){
         img.src = "https://upload.wikimedia.org/wikipedia/commons/a/a3/Image-not-found.png?20210521171500"
     } else {
-        img.src = data['Poster'];
+        img.src = await data['Poster'];
     }
     img.classList.add("movieCardimg");
 
@@ -38,6 +42,7 @@ search.addEventListener("click", async (e) => {
 
     card.append(img, title, date);
     output.appendChild(card)
-
 })
 
+app().use((req, res) => res.sendFile(__dirname + '/index.html'))
+    .listen(3000, () => console.log('Server running on http://localhost:3000'));
