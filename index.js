@@ -7,7 +7,7 @@ const app = express();
 const input = document.getElementById("input");
 const search = document.getElementById("search");
 const output = document.getElementById("outputField");
-const api_key = "YOUR_OMDB_API";
+const api_key = "YOUR_OMDB_API.";
 
 search.addEventListener("click", async (e) => {
     e.preventDefault();
